@@ -1,0 +1,33 @@
+# IGCSE Maths Teach Me: open-access static site (no sign-in; Bareera, 14 Oct 2026). Built by mathsfullnew work/drawn-maths/site/build_library.py.
+# No PHP at all: every .php and every dotfile is refused.
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+AddType text/javascript .mjs
+AddType application/wasm .wasm
+AddType text/vtt .vtt
+AddType video/mp4 .mp4
+RewriteEngine On
+# BEGIN OLEVELS CRAWLER BLOCK
+# Reject declared bots and scripting clients (the site is open to students, not to indexers or scrapers).
+RewriteCond %{HTTP_USER_AGENT} ^$ [OR]
+RewriteCond %{HTTP_USER_AGENT} bot|crawl|spider|scrap|ChatGPT-User|Claude-User|Perplexity-User|anthropic-ai|cohere-ai|Google-Extended|meta-external|facebookexternalhit|BingPreview|ia_archiver|archive\.org|omgili|ImageSift|curl/|wget/|python[-/]|httpx/|aiohttp/|libwww-perl|Go-http-client|Java/|node-fetch|undici|axios/|PostmanRuntime|HeadlessChrome|PhantomJS|HTTrack|Selenium|Playwright|Puppeteer [NC]
+RewriteRule ^ - [F,END]
+# END OLEVELS CRAWLER BLOCK
+RewriteRule (^|/)\. - [F,END]
+RewriteRule \.php$ - [F,END]
+<IfModule mod_headers.c>
+    # BEGIN OLEVELS CRAWLER HEADERS
+    Header always set X-Robots-Tag "noindex, nofollow, nosnippet, noarchive, noimageindex"
+    Header always set X-Olevels-Crawler-Policy "no-crawl-v1"
+    # END OLEVELS CRAWLER HEADERS
+    Header always set X-Content-Type-Options "nosniff"
+    # HTML must never be held by Cloudflare or the browser, so a new deploy shows at once.
+    <FilesMatch "\.(html?|json|js|css)$">
+        Header always set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
+        Header always set CDN-Cache-Control "no-store"
+        Header always set Cloudflare-CDN-Cache-Control "no-store"
+        Header always set Pragma "no-cache"
+        Header always set Expires "0"
+    </FilesMatch>
+</IfModule>
