@@ -19,7 +19,33 @@ table.traps th{background:var(--navy);color:#fff;font-weight:600}td.no{color:#B3
 .card .a{display:none;color:#1F6F4A;border-top:1px dashed var(--line);margin-top:8px;padding-top:6px}.card.open .a{display:block}.card.open{border-color:#1F8F5F}
 .hint{color:#6B7386;font-size:.85rem}
 @media print{body{background:#fff;font-size:12.5pt}.card .a{display:block}.hint,.bar a{display:none}.note{break-after:page}.wrap{padding:0}}
-</style><script>window.MathJax={tex:{inlineMath:[['$','$']]},svg:{fontCache:'global'},startup:{pageReady(){return MathJax.startup.defaultPageReady().then(()=>document.body.dataset.ready=1)}}}</script><script src="vendor/mathjax.js"></script></head><body><div class='wrap'><div class='bar'><b>olevels.com · Maths type notes</b><a href='index.html'>All notes</a></div><section class='note' id='5-2-T7'><h1>Carry out an enlargement</h1>
+</style>
+<style id="olv-student-visibility">[data-olv-placeholder],[data-olv-access="teacher"],.ms,#msimg,#mspdf{display:none!important}</style>
+<script id="olv-student-guard">
+(function(){
+ const file=/(?:^|[\/\s_.-])(?:mark[\s_-]*schemes?|answers?|solutions?|ms)(?:[/\s_.-]|$)|(?:^|\/)story(?:book|figs|text|[-.])/i;
+ const student=/(?:^|\/)(?:workbooks\/types\/[a-z0-9-]+-ms\.pdf|question-images\/ms\/[A-Za-z0-9-]+-MS\.png|papers\/[a-z0-9-]+-ms\.pdf)$/i;
+ const label=/mark\s*schemes?|marking\s*schemes?|answer\s*(?:key|sheet)s?|^(?:[✅📄\s]*)(?:answers?|solutions?|marks)(?:\s*(?:PDF|\(teacher.*\)))?$|(?:show|reveal|view)\b.{0,25}\b(?:answer|solution)s?/i;
+ function forbidden(el){
+  if(el.hasAttribute('data-olv-placeholder'))return false;
+  if(el.getAttribute('data-olv-access')==='teacher')return true;
+  if(el.tagName==='BUTTON'&&(el.hasAttribute('data-show-response')||el.hasAttribute('data-download-paper')))return false;
+  if(el.tagName==='A'){try{if(student.test(decodeURIComponent(new URL(el.getAttribute('href')||'',document.baseURI).pathname)))return false;}catch(_){}}
+  if(el.tagName==='DETAILS'){if(el.hasAttribute('data-student-response'))return false;const s=el.querySelector('summary');return s&&label.test(s.textContent);}
+  if((el.tagName==='A'||el.tagName==='BUTTON')&&label.test(el.textContent.trim()))return true;
+  return ['href','src','data-src','data'].some(k=>{let v=el.getAttribute(k);if(!v)return false;try{const q=decodeURIComponent(new URL(v,document.baseURI).pathname);return file.test(q)&&!student.test(q);}catch(_){return true;}});
+ }
+ function clean(root){
+  const els=[];if(root.nodeType===1)els.push(root);
+  if(root.querySelectorAll)els.push(...root.querySelectorAll('a,button,details,img,source,iframe,object,embed,[data-olv-access]'));
+  els.forEach(el=>{if(!forbidden(el))return;el.hidden=true;el.setAttribute('data-olv-placeholder','');el.style.setProperty('display','none','important');
+   ['href','src','data-src','data','srcset','onclick'].forEach(k=>el.removeAttribute(k));el.replaceChildren();});
+ }
+ new MutationObserver(rows=>rows.forEach(r=>{if(r.type==='attributes')clean(r.target);else r.addedNodes.forEach(clean);})).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['href','src','data-src','data-olv-access']});
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>clean(document));else clean(document);
+})();
+</script>
+<script>window.MathJax={tex:{inlineMath:[['$','$']]},svg:{fontCache:'global'},startup:{pageReady(){return MathJax.startup.defaultPageReady().then(()=>document.body.dataset.ready=1)}}}</script><script src="vendor/mathjax.js"></script></head><body><div class='wrap'><div class='bar'><b>olevels.com · Maths type notes</b><a href='index.html'>All notes</a></div><section class='note' id='5-2-T7'><h1>Carry out an enlargement</h1>
 <div class='sticky'><p>Count from the centre.</p><p>Multiply that count by the scale factor.</p><p><span class="hl">Always measure from the centre, not from $(0,0)$.</span></p></div>
 <h2>Key words</h2><div class='kw'><div><b class='t'>enlargement</b>: every length is multiplied by the same number.</div><div><b class='t'>centre</b>: the fixed point you count from.</div><div><b class='t'>scale factor</b>: the number you multiply by, called $k$.</div><div><b class='t'>corner</b>: a point where two sides meet.</div><div><b class='t'>image</b>: the new shape.</div></div>
 <h2>Formula</h2><div class='formula'><div>new count from centre = scale factor $\times$ old count</div><div class='sym'>$\text{new}=k\times\text{old}$</div></div>

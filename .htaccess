@@ -1,12 +1,14 @@
-# IGCSE Maths Teach Me: open-access static site (no sign-in; Bareera, 14 Oct 2026). Built by mathsfullnew work/drawn-maths/site/build_library.py.
-# No PHP at all: every .php and every dotfile is refused.
+# Mathematics: open-access public site (no sign-in; Bareera, 14 Oct 2026). Written by igcse_engine open-site.
+# Static student pages. The only PHP entry is the written-answer checker (POST /check -> marking/open-check.php, which
+# guards the request and calls the subject library marking/check.php), which reads its
+# answer bundle from the private folder named below (outside public_html). Every other PHP file and every dotfile is refused.
+SetEnv MATHS_PRIVATE_CONFIG /home/appsolevels/maths-private/config.php
 Options -Indexes -MultiViews
 DirectoryIndex index.html
 AddDefaultCharset UTF-8
 AddType text/javascript .mjs
 AddType application/wasm .wasm
 AddType text/vtt .vtt
-AddType video/mp4 .mp4
 RewriteEngine On
 # BEGIN OLEVELS CRAWLER BLOCK
 # Reject declared bots and scripting clients (the site is open to students, not to indexers or scrapers).
@@ -15,6 +17,8 @@ RewriteCond %{HTTP_USER_AGENT} bot|crawl|spider|scrap|ChatGPT-User|Claude-User|P
 RewriteRule ^ - [F,END]
 # END OLEVELS CRAWLER BLOCK
 RewriteRule (^|/)\. - [F,END]
+RewriteCond %{REQUEST_METHOD} =POST
+RewriteRule ^check$ marking/open-check.php [END]
 RewriteRule \.php$ - [F,END]
 <IfModule mod_headers.c>
     # BEGIN OLEVELS CRAWLER HEADERS
@@ -23,7 +27,7 @@ RewriteRule \.php$ - [F,END]
     # END OLEVELS CRAWLER HEADERS
     Header always set X-Content-Type-Options "nosniff"
     # HTML must never be held by Cloudflare or the browser, so a new deploy shows at once.
-    <FilesMatch "\.(html?|json|js|css)$">
+    <FilesMatch "\.html?$">
         Header always set Cache-Control "no-cache, no-store, must-revalidate, max-age=0"
         Header always set CDN-Cache-Control "no-store"
         Header always set Cloudflare-CDN-Cache-Control "no-store"
