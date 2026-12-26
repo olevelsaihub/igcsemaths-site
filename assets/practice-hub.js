@@ -130,7 +130,7 @@ if (practiceHub) {
   function loadPdfBuilder() {
     if (!pdfBuilderPromise) pdfBuilderPromise = new Promise((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = '/igcsemaths/assets/paper-downloads.js?v=6cb298879e';
+      script.src = '/igcsemaths/assets/paper-downloads.js?v=421a732d6e';
       script.onload = () => resolve(window.OlvPaperDownloads);
       script.onerror = () => reject(new Error('The PDF builder could not load. Please try again.'));
       document.head.append(script);

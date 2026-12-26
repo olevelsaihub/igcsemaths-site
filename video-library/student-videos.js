@@ -7,7 +7,7 @@
   window.olvMathsVideosLoaded = true;
   const base = '/igcsemaths/video-library/';
   const style = document.createElement('link');
-  style.rel = 'stylesheet'; style.href = base + 'student-videos.css?v=6cb298879e'; document.head.append(style);
+  style.rel = 'stylesheet'; style.href = base + 'student-videos.css?v=421a732d6e'; document.head.append(style);
   const mounted = new WeakSet();
   let catalogue;
   const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;

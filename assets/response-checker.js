@@ -1,5 +1,5 @@
-import { CHECKER_VERSION, cleanAnswer, evaluateChoice, currentAttempt, mergeAttempt } from './response-checker-core.mjs?v=6cb298879e';
-import { checkWrittenAnswer } from './written-response-core.mjs?v=6cb298879e';
+import { CHECKER_VERSION, cleanAnswer, evaluateChoice, currentAttempt, mergeAttempt } from './response-checker-core.mjs?v=421a732d6e';
+import { checkWrittenAnswer } from './written-response-core.mjs?v=421a732d6e';
 
 const storageKey = 'igcsemaths-practice-results-v1';
 const markingApi = '/igcsemaths/';
